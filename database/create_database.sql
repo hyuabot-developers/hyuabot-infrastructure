@@ -718,6 +718,7 @@ create table if not exists subway_timetable(
     departure_time time not null, -- 출발 시간
     weekday varchar(10) not null, -- 평일, 토요일, 일요일 여부
     up_down_type varchar(10) not null, -- 상행, 하행 여부
+    train_number varchar(10), -- 열차 번호 (운영사 접두사 제외, 업로드 이전 데이터는 null)
     constraint fk_station_id
         foreign key (station_id)
         references subway_route_station(station_id),
