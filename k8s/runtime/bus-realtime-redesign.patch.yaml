@@ -19,3 +19,10 @@ spec:
                   name: secret
                   key: BUS_API_KEY
                   optional: true
+            # GBIS v2 arrivals (plate, crowding, current stop) need a data.go.kr
+            # key with a raised daily quota; without it, unset to use the legacy feed.
+            - name: BUS_ARRIVAL_V2
+              value: "1"
+            # Minutes between GBIS v2 vehicle location refreshes.
+            - name: BUS_LOCATION_INTERVAL_MINUTES
+              value: "1"
