@@ -63,6 +63,13 @@ spec:
             secretKeyRef:
               name: secret
               key: JWT_SECRET
+        # Signs app session tokens. Optional: without it the backend disables /api/v1/app/session.
+        - name: APP_TOKEN_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: secret
+              key: APP_TOKEN_SECRET
+              optional: true
         - name: JAVA_TOOL_OPTIONS
           value: "-XX:MaxRAMPercentage=75.0"
         - name: APNS_LIVE_ACTIVITY_ENABLED
