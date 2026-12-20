@@ -1,0 +1,19 @@
+# Strategic merge patch for an existing cluster. Apply with `kubectl patch`,
+# not `kubectl apply`. The backend deployment workflow owns the immutable
+# commit-SHA image, so this patch intentionally omits it.
+#
+# App sessions renew 25-50% before expiry. 72h keeps Play Integrity calls
+# well under the default 10,000 per day quota.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hyuabot-backend-kotlin
+  namespace: hyuabot
+spec:
+  template:
+    spec:
+      containers:
+      - name: api
+        env:
+        - name: APP_TOKEN_LIFETIME
+          value: "72h"

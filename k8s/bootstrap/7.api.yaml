@@ -70,6 +70,10 @@ spec:
               name: secret
               key: APP_TOKEN_SECRET
               optional: true
+        # App sessions renew 25-50% before expiry. 72h keeps Play Integrity calls
+        # well under the default 10,000 per day quota.
+        - name: APP_TOKEN_LIFETIME
+          value: "72h"
         - name: JAVA_TOOL_OPTIONS
           value: "-XX:MaxRAMPercentage=75.0"
         - name: APNS_LIVE_ACTIVITY_ENABLED
